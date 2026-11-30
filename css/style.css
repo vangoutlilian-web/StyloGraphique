@@ -336,3 +336,25 @@ body.minimized { overflow: auto; background: #ece9d8; }
   #page { box-shadow: none; margin: 0; width: auto; min-height: auto; padding: 0; zoom: 1 !important; }
   #editor { min-height: auto; }
 }
+
+/* ---------- Mobile / petit écran ---------- */
+@media (max-width: 760px) {
+  body { font-size: 12px; }
+  #titlebar { height: 26px; flex: 0 0 26px; font-size: 11px; }
+  .tb-btn { width: 26px; height: 22px; }
+  #menubar { flex-wrap: wrap; }
+  .menu-btn { padding: 6px 9px; }
+  .dropdown { min-width: 210px; max-width: 88vw; }
+  .toolbar { flex-wrap: nowrap; overflow-x: auto; padding: 4px; gap: 3px; }
+  .tbtn { width: 32px; height: 30px; flex: 0 0 auto; }
+  .tsep { flex: 0 0 auto; height: 24px; }
+  .tsel { flex: 0 0 auto; max-width: 120px; height: 26px; font-size: 16px; }
+  #editor-area { padding: 8px 0 24px; }
+  #page { width: auto; margin: 0 8px; min-height: 72vh; padding: 16px 14px; box-shadow: none; }
+  #editor { min-height: 60vh; }
+  #statusbar { overflow-x: auto; flex-wrap: nowrap; }
+  #statusbar span, #statusbar label { padding: 2px 6px; }
+  #zoom { width: 70px; }
+  #modal { width: 94vw; }
+  #char-grid { grid-template-columns: repeat(6, 1fr); }
+}
