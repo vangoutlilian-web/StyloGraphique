@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>StyloGraphique — Sans titre 1</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🖋️</text></svg>">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<div id="app">
+
+  <header id="titlebar">
+    <div class="tb-left">
+      <span class="tb-icon">🖋️</span>
+      <span id="tb-title">StyloGraphique — Sans titre 1</span>
+    </div>
+    <div class="tb-btns">
+      <button class="tb-btn" id="tb-min" title="Réduire">–</button>
+      <button class="tb-btn" id="tb-max" title="Plein écran">🗖</button>
+      <button class="tb-btn tb-close" id="tb-close" title="Fermer">✕</button>
+    </div>
+  </header>
+
+  <nav id="menubar">
+    <div class="menu">
+      <button class="menu-btn">Fichier</button>
+      <div class="dropdown">
+        <button class="menu-item" data-action="new">Nouveau <span class="sc">Ctrl+N</span></button>
+        <button class="menu-item" data-action="open">Ouvrir… <span class="sc">Ctrl+O</span></button>
+        <span class="menu-sep"></span>
+        <button class="menu-item" data-action="save">Enregistrer <span class="sc">Ctrl+S</span></button>
+        <button class="menu-item" data-action="save-as">Enregistrer sous… <span class="sc">Ctrl+Maj+S</span></button>
+        <button class="menu-item" data-action="download-html">Télécharger en HTML…</button>
+        <button class="menu-item" data-action="download-txt">Télécharger en texte brut (.txt)…</button>
+        <span class="menu-sep"></span>
+        <button class="menu-item" data-action="print">Imprimer / Exporter en PDF <span class="sc">Ctrl+P</span></button>
+        <span class="menu-sep"></span>
+        <button class="menu-item" data-action="new">Fermer le document</button>
+      </div>
+    </div>
+    <div class="menu">
+      <button class="menu-btn">Édition</button>
+      <div class="dropdown">
+        <button class="menu-item" data-cmd="undo">Annuler <span class="sc">Ctrl+Z</span></button>
+        <button class="menu-item" data-cmd="redo">Rétablir <span class="sc">Ctrl+Y</span></button>
+        <span class="menu-sep"></span>
+        <button class="menu-item" data-cmd="cut">Couper <span class="sc">Ctrl+X</span></button>
+        <button class="menu-item" data-cmd="copy">Copier <span class="sc">Ctrl+C</span></button>
+        <button class="menu-item" data-action="paste">Coller <span class="sc">Ctrl+V</span></button>
+        <button class="menu-item" data-cmd="selectAll">Tout sélectionner <span class="sc">Ctrl+A</span></button>
+        <span class="menu-sep"></span>
+        <button class="menu-item" data-action="find">Rechercher… <span class="sc">Ctrl+F</span></button>
+        <button class="menu-item" data-action="replace">Remplacer… <span class="sc">Ctrl+H</span></button>
+      </div>
+    </div>
+    <div class="menu">
+      <button class="menu-btn">Affichage</button>
+      <div class="dropdown">
+        <button class="menu-item" data-action="zoom" data-value="50">50 %</button>
+        <button class="menu-item" data-action="zoom" data-value="75">75 %</button>
+        <button class="menu-item" data-action="zoom" data-value="100">100 %</button>
+        <button class="menu-item" data-action="zoom" data-value="150">150 %</button>
+        <button class="menu-item" data-action="zoom" data-value="200">200 %</button>
+        <span class="menu-sep"></span>
+        <button class="menu-item check checked" data-action="toggle-ruler">Règle</button>
+        <button class="menu-item check checked" data-action="toggle-statusbar">Barre d'état</button>
+        <button class="menu-item" data-action="fullscreen">Plein écran <span class="sc">F11</span></button>
+      </div>
+    </div>
+    <div class="menu">
+      <button class="menu-btn">Insertion</button>
+      <div class="dropdown">
+        <button class="menu-item" data-action="insert-date">Date et heure</button>
+        <button class="menu-item" data-cmd="insertHorizontalRule">Ligne horizontale</button>
+        <button class="menu-item" data-action="insert-table">Tableau…</button>
+        <button class="menu-item" data-action="insert-special">Caractère spécial…</button>
+      </div>
+    </div>
+    <div class="menu">
+      <button class="menu-btn">Format</button>
+      <div class="dropdown">
+        <button class="menu-item" data-cmd="bold">Gras <span class="sc">Ctrl+B</span></button>
+        <button class="menu-item" data-cmd="italic">Italique <span class="sc">Ctrl+I</span></button>
+        <button class="menu-item" data-cmd="underline">Souligné <span class="sc">Ctrl+U</span></button>
+        <button class="menu-item" data-cmd="strikeThrough">Barré</button>
+        <span class="menu-sep"></span>
+        <button class="menu-item" data-cmd="superscript">Exposant</button>
+        <button class="menu-item" data-cmd="subscript">Indice</button>
+        <span class="menu-sep"></span>
+        <button class="menu-item" data-cmd="justifyLeft">Aligner à gauche <span class="sc">Ctrl+L</span></button>
+        <button class="menu-item" data-cmd="justifyCenter">Centrer <span class="sc">Ctrl+E</span></button>
+        <button class="menu-item" data-cmd="justifyRight">Aligner à droite <span class="sc">Ctrl+R</span></button>
+        <button class="menu-item" data-cmd="justifyFull">Justifier <span class="sc">Ctrl+J</span></button>
+        <span class="menu-sep"></span>
+        <button class="menu-item" data-cmd="insertUnorderedList">Liste à puces</button>
+        <button class="menu-item" data-cmd="insertOrderedList">Liste numérotée</button>
+        <span class="menu-sep"></span>
+        <button class="menu-item" data-action="clear-format">Effacer le formatage direct</button>
+      </div>
+    </div>
+    <div class="menu">
+      <button class="menu-btn">Outils</button>
+      <div class="dropdown">
+        <button class="menu-item" data-action="word-count">Compter les mots…</button>
+        <button class="menu-item check checked" data-action="toggle-autosave">Enregistrement automatique</button>
+      </div>
+    </div>
+    <div class="menu">
+      <button class="menu-btn">Aide</button>
+      <div class="dropdown">
+        <button class="menu-item" data-action="about">À propos de StyloGraphique…</button>
+      </div>
+    </div>
+  </nav>
+
+  <div class="toolbar" id="toolbar-std">
+    <button class="tbtn" data-action="new" title="Nouveau (Ctrl+N)">
+      <svg viewBox="0 0 16 16"><path d="M3.5 1.5h6l3 3v10h-9z" fill="#fff" stroke="#444"/><path d="M9.5 1.5v3h3" fill="none" stroke="#444"/><path d="M5.5 8h5M5.5 10.5h5" stroke="#7a9ec9"/></svg>
+    </button>
+    <button class="tbtn" data-action="open" title="Ouvrir… (Ctrl+O)">
+      <svg viewBox="0 0 16 16"><path d="M1.5 3.5h4.5l1.5 2h7v8h-13z" fill="#f7d774" stroke="#8a6d1a"/></svg>
+    </button>
+    <button class="tbtn" data-action="save" title="Enregistrer (Ctrl+S)">
+      <svg viewBox="0 0 16 16"><path d="M2.5 2.5h8.5l2.5 2.5v8.5h-11z" fill="#fff" stroke="#444"/><path d="M5 2.5v3.5h5V2.5" fill="#c8d6e5" stroke="#444"/><rect x="4.5" y="9" width="7" height="5" fill="#e8e8e8" stroke="#444"/></svg>
+    </button>
+    <button class="tbtn" data-action="save-as" title="Enregistrer sous… (Ctrl+Maj+S)">
+      <svg viewBox="0 0 16 16"><path d="M2.5 2.5h8.5l2.5 2.5v8.5h-11z" fill="#fff" stroke="#444"/><path d="M5 2.5v3.5h5V2.5" fill="#c8d6e5" stroke="#444"/><rect x="4.5" y="9" width="7" height="5" fill="#ffe9a8" stroke="#444"/></svg>
+    </button>
+    <button class="tbtn" data-action="download-html" title="Télécharger en HTML">
+      <svg viewBox="0 0 16 16"><path d="M3.5 1.5h6l3 3v10h-9z" fill="#fff" stroke="#444"/><path d="M9.5 1.5v3h3" fill="none" stroke="#444"/><path d="M8 6v5M5.8 9.2L8 11.5l2.2-2.3" stroke="#2a7" fill="none"/></svg>
+    </button>
+    <button class="tbtn" data-action="print" title="Imprimer / Exporter en PDF (Ctrl+P)">
+      <svg viewBox="0 0 16 16"><rect x="3" y="6" width="10" height="6" rx="1" fill="#fff" stroke="#444"/><rect x="5" y="1.5" width="6" height="4" fill="#fff" stroke="#444"/><rect x="5" y="10" width="6" height="4.5" fill="#eee" stroke="#444"/><circle cx="11.8" cy="8" r=".9" fill="#2a7"/></svg>
+    </button>
+    <span class="tsep"></span>
+    <button class="tbtn" data-cmd="cut" title="Couper (Ctrl+X)">
+      <svg viewBox="0 0 16 16" fill="none" stroke="#444"><circle cx="3.5" cy="4.5" r="1.8"/><circle cx="3.5" cy="11.5" r="1.8"/><path d="M5 5.6L13.5 12M5 10.4L13.5 4"/></svg>
+    </button>
+    <button class="tbtn" data-cmd="copy" title="Copier (Ctrl+C)">
+      <svg viewBox="0 0 16 16"><rect x="5" y="1.5" width="8" height="10" fill="#fff" stroke="#444"/><rect x="3" y="4.5" width="8" height="10" fill="#fff" stroke="#444"/></svg>
+    </button>
+    <button class="tbtn" data-action="paste" title="Coller (Ctrl+V)">
+      <svg viewBox="0 0 16 16"><rect x="3" y="2.5" width="10" height="12" rx="1" fill="#fff" stroke="#444"/><rect x="6" y="1" width="4" height="3" rx="1" fill="#c8d6e5" stroke="#444"/><path d="M5.5 7h5M5.5 9.5h5M5.5 12h3" stroke="#999"/></svg>
+    </button>
+    <span class="tsep"></span>
+    <button class="tbtn" data-cmd="undo" title="Annuler (Ctrl+Z)">
+      <svg viewBox="0 0 16 16" fill="none" stroke="#444"><path d="M6.5 3.5L3 7l3.5 3.5"/><path d="M3 7h7a3.5 3.5 0 010 7H8"/></svg>
+    </button>
+    <button class="tbtn" data-cmd="redo" title="Rétablir (Ctrl+Y)">
+      <svg viewBox="0 0 16 16" fill="none" stroke="#444"><path d="M9.5 3.5L13 7l-3.5 3.5"/><path d="M13 7H6a3.5 3.5 0 000 7h2"/></svg>
+    </button>
+    <span class="tsep"></span>
+    <button class="tbtn" data-action="find" title="Rechercher (Ctrl+F)">
+      <svg viewBox="0 0 16 16" fill="none" stroke="#444"><circle cx="7" cy="7" r="4"/><path d="M10 10l4 4"/></svg>
+    </button>
+  </div>
+
+  <div class="toolbar" id="toolbar-fmt">
+    <select class="tsel" id="style-select" title="Style de paragraphe">
+      <option value="Normal" selected>Normal</option>
+      <option value="Titre 1">Titre 1</option>
+      <option value="Titre 2">Titre 2</option>
+      <option value="Titre 3">Titre 3</option>
+      <option value="Citation">Citation</option>
+      <option value="Code">Code</option>
+    </select>
+    <select class="tsel" id="font-select" title="Police">
+      <option value="Liberation Serif" selected>Liberation Serif</option>
+      <option value="Liberation Sans">Liberation Sans</option>
+      <option value="Times New Roman">Times New Roman</option>
+      <option value="Arial">Arial</option>
+      <option value="Courier New">Courier New</option>
+      <option value="Georgia">Georgia</option>
+      <option value="Verdana">Verdana</option>
+      <option value="Comic Sans MS">Comic Sans MS</option>
+      <option value="Trebuchet MS">Trebuchet MS</option>
+    </select>
+    <select class="tsel tsel-size" id="size-select" title="Taille de police (pt)">
+      <option value="8">8</option><option value="9">9</option><option value="10">10</option>
+      <option value="11">11</option><option value="12" selected>12</option><option value="14">14</option>
+      <option value="16">16</option><option value="18">18</option><option value="20">20</option>
+      <option value="24">24</option><option value="28">28</option><option value="32">32</option>
+      <option value="36">36</option><option value="48">48</option><option value="72">72</option>
+    </select>
+    <span class="tsep"></span>
+    <button class="tbtn tbtn-letter" data-cmd="bold" title="Gras (Ctrl+B)"><b>B</b></button>
+    <button class="tbtn tbtn-letter" data-cmd="italic" title="Italique (Ctrl+I)"><i>I</i></button>
+    <button class="tbtn tbtn-letter" data-cmd="underline" title="Souligné (Ctrl+U)"><u>U</u></button>
+    <button class="tbtn tbtn-letter" data-cmd="strikeThrough" title="Barré"><s>S</s></button>
+    <button class="tbtn tbtn-letter" data-cmd="subscript" title="Indice">A<sub>2</sub></button>
+    <button class="tbtn tbtn-letter" data-cmd="superscript" title="Exposant">A<sup>2</sup></button>
+    <span class="tsep"></span>
+    <label class="tbtn color-btn" title="Couleur du texte">
+      <span class="glyph glyph-font">A</span>
+      <span class="color-bar" id="font-color-bar" style="background:#000"></span>
+      <input type="color" id="font-color" value="#000000">
+    </label>
+    <label class="tbtn color-btn" title="Couleur de surlignage">
+      <span class="glyph glyph-hl">A</span>
+      <span class="color-bar" id="hilite-color-bar" style="background:#ffff00"></span>
+      <input type="color" id="hilite-color" value="#ffff00">
+    </label>
+    <span class="tsep"></span>
+    <button class="tbtn" data-cmd="justifyLeft" title="Aligner à gauche (Ctrl+L)">
+      <svg viewBox="0 0 16 16" stroke="#444"><path d="M2 4h12M2 7h8M2 10h12M2 13h8"/></svg>
+    </button>
+    <button class="tbtn" data-cmd="justifyCenter" title="Centrer (Ctrl+E)">
+      <svg viewBox="0 0 16 16" stroke="#444"><path d="M2 4h12M4 7h8M2 10h12M4 13h8"/></svg>
+    </button>
+    <button class="tbtn" data-cmd="justifyRight" title="Aligner à droite (Ctrl+R)">
+      <svg viewBox="0 0 16 16" stroke="#444"><path d="M2 4h12M6 7h8M2 10h12M6 13h8"/></svg>
+    </button>
+    <button class="tbtn" data-cmd="justifyFull" title="Justifier (Ctrl+J)">
+      <svg viewBox="0 0 16 16" stroke="#444"><path d="M2 4h12M2 7h12M2 10h12M2 13h12"/></svg>
+    </button>
+    <span class="tsep"></span>
+    <button class="tbtn" data-cmd="insertUnorderedList" title="Liste à puces">
+      <svg viewBox="0 0 16 16"><circle cx="3" cy="4" r="1.2" fill="#444"/><circle cx="3" cy="8" r="1.2" fill="#444"/><circle cx="3" cy="12" r="1.2" fill="#444"/><path d="M6 4h8M6 8h8M6 12h8" stroke="#444"/></svg>
+    </button>
+    <button class="tbtn" data-cmd="insertOrderedList" title="Liste numérotée">
+      <svg viewBox="0 0 16 16"><text x="1" y="5.5" font-size="5" fill="#444">1</text><text x="1" y="9.5" font-size="5" fill="#444">2</text><text x="1" y="13.5" font-size="5" fill="#444">3</text><path d="M6 4h8M6 8h8M6 12h8" stroke="#444"/></svg>
+    </button>
+    <span class="tsep"></span>
+    <button class="tbtn" data-cmd="outdent" title="Diminuer le retrait">
+      <svg viewBox="0 0 16 16" fill="none" stroke="#444"><path d="M10 3L6 7l4 4"/><path d="M6 7h8M3 13h11"/></svg>
+    </button>
+    <button class="tbtn" data-cmd="indent" title="Augmenter le retrait">
+      <svg viewBox="0 0 16 16" fill="none" stroke="#444"><path d="M6 3l4 4-4 4"/><path d="M10 7H2M13 13H2"/></svg>
+    </button>
+    <span class="tsep"></span>
+    <select class="tsel" id="line-spacing" title="Interligne">
+      <option value="1">Simple</option>
+      <option value="1.15">1,15</option>
+      <option value="1.5" selected>1,5</option>
+      <option value="2">Double</option>
+    </select>
+  </div>
+
+  <div id="ruler-wrap"><div id="ruler"></div></div>
+
+  <main id="editor-area">
+    <div id="page">
+      <div id="editor" contenteditable="true" spellcheck="true"></div>
+    </div>
+  </main>
+
+  <footer id="statusbar">
+    <span id="st-page">Page 1/1</span>
+    <span id="st-words">Mots : 0 | Caractères : 0</span>
+    <span id="st-save">Non enregistré</span>
+    <span class="spacer"></span>
+    <label for="zoom">Zoom</label>
+    <input type="range" id="zoom" min="50" max="200" step="10" value="100">
+    <span id="zoom-val">100 %</span>
+  </footer>
+
+</div>
+
+<button id="restore-chip" hidden>🖋️ StyloGraphique — cliquez pour rouvrir</button>
+
+<div id="modal-backdrop" hidden>
+  <div id="modal">
+    <div class="modal-head">
+      <span>Caractères spéciaux — cliquez pour insérer</span>
+      <button id="modal-close" title="Fermer">✕</button>
+    </div>
+    <div id="char-grid"></div>
+  </div>
+</div>
+
+<input type="file" id="file-input" accept=".txt,.md,.html,.htm,text/plain,text/html" hidden>
+
+<script src="js/app.js"></script>
+</body>
+</html>
