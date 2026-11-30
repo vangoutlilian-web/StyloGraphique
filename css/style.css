@@ -285,6 +285,7 @@ body.minimized { overflow: auto; background: #ece9d8; }
   justify-content: center;
   z-index: 300;
 }
+#modal-backdrop[hidden] { display: none; }
 #modal {
   background: #ece9d8;
   border: 1px solid #aca899;
